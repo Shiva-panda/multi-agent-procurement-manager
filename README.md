@@ -35,12 +35,12 @@ Ensure your system meets the following requirements:
 
 3. **Install dependencies**:
    ```bash
-   make install
+   uv sync
    ```
 
 4. **Launch the interactive playground**:
    ```bash
-   make playground
+   uv run adk web app --host 127.0.0.1 --port 18081 --reload_agents
    ```
    This will start the local server and open the ADK developer UI at [http://localhost:18081](http://localhost:18081).
 
@@ -86,13 +86,13 @@ graph TD
 
 * **Playground Mode** (Local UI testing):
   ```bash
-  make playground
+  uv run adk web app --host 127.0.0.1 --port 18081 --reload_agents
   ```
   Launches the interactive testing dashboard on port `18081`.
 
 * **Web Service Mode** (FastAPI backend server):
   ```bash
-  make run
+  uv run uvicorn app.fast_api_app:app --host 0.0.0.0 --port 8080
   ```
   Runs the local production FastAPI wrapper on port `8080`.
 
