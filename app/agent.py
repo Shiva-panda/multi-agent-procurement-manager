@@ -16,6 +16,7 @@
 import re
 import json
 import datetime
+import sys
 from typing import Any
 
 from google.adk.agents import LlmAgent
@@ -60,7 +61,7 @@ model_instance = Gemini(
 mcp_vendor_tools = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
-            command="python",
+            command=sys.executable,
             args=["-m", "app.mcp_server"],
         )
     ),
@@ -70,7 +71,7 @@ mcp_vendor_tools = McpToolset(
 mcp_risk_tools = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
-            command="python",
+            command=sys.executable,
             args=["-m", "app.mcp_server"],
         )
     ),
@@ -80,7 +81,7 @@ mcp_risk_tools = McpToolset(
 mcp_orchestrator_tools = McpToolset(
     connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
-            command="python",
+            command=sys.executable,
             args=["-m", "app.mcp_server"],
         )
     ),
